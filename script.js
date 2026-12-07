@@ -1,5 +1,7 @@
 //board
 const board = document.querySelector('.board');
+const startButton =document.querySelector('.btn-start');
+const modal =document.querySelector('.modal');
 //block size
 const blockHeight = 50
 const blockWidth = 50
@@ -89,9 +91,18 @@ function render(){
     })
 }
 
-let intervalID=setInterval(()=>{
-   render()
-},400);
+// let intervalID=setInterval(()=>{
+//    render()
+// },400);
+
+startButton.addEventListener("click",()=>{
+    modal.style.display="none";
+    intervalID=setInterval(()=>{render()},400);
+})
+
+function restrartGame(){
+    
+}
 
 //DIRECTION CONTROLLER
 addEventListener("keydown", (event) =>{
