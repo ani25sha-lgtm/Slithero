@@ -12,6 +12,7 @@ body {
     /* background colour */
     --bg-primary-colour: rgb(22, 22, 22);
     --bg-fill-color: rgb(186, 132, 202);
+    --bg-food-color:var(rgb(207, 31, 31));
 
     /* text colour */
     --text-primary-colour: rgb(227, 227, 227);
@@ -62,4 +63,7 @@ section .infos{
 }
 .fill{
     background-color: var(--bg-fill-color);
+}
+.food{
+    background-color: var(--bg-food-color);
 }
