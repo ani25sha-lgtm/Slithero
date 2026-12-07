@@ -68,7 +68,7 @@ function render(){
        blocks[`${food.x}-${food.y}`].classList.remove("food")
        food={x: Math.floor(Math.random()*rows), y: Math.floor(Math.random()*cols)}
        blocks[`${food.x}-${food.y}`].classList.add("food");
-       snake.unshift(head)
+       snake.unshift(head);
     }
 //GAME OVER ALERT
     if (head.x<0 || head.x>rows ||head.y<0 || head.y>cols ){
