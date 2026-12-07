@@ -18,11 +18,11 @@ const rows=Math.floor(board.clientHeight/blockHeight);
 const blocks =[];
 
 // random food block selector
-let food ={x: Math.floor(Math.random()*rows), y: Math.floor(Math.random()*cols)}
+let food={x: Math.floor(Math.random()*rows), y: Math.floor(Math.random()*cols)}
 
 //creating snake (starting pos)
 const snake =[
-    {x:4,y:4},
+    {x:3,y:4},{x:4,y:4},{x:5,y:4},
 ];
 
 let direction='right';
@@ -44,11 +44,10 @@ for(let i =0; i<rows; i++){
 
 //render elements
 function render(){
- 
     let head = null
 
     //show food
-  //   blocks[`${food.x}-${food.y}`].classList.add("food");
+    blocks[`${food.x}-${food.y}`].classList.add("food");
 
     //snake movement
     if (direction==="left"){
@@ -64,24 +63,27 @@ function render(){
         head = {x:snake[0].x+1, y:snake[0].y}
     }
 
-
-//    if(head.x==food.x && head.y==food.y){
-//        blocks[`${food.x}-${food.y}`].classList.remove("food")
-//     }
- 
+//food consumption
+   if(head.x==food.x && head.y==food.y){
+       blocks[`${food.x}-${food.y}`].classList.remove("food")
+       food={x: Math.floor(Math.random()*rows), y: Math.floor(Math.random()*cols)}
+       blocks[`${food.x}-${food.y}`].classList.add("food");
+       snake.unshift(head)
+    }
 //GAME OVER ALERT
     if (head.x<0 || head.x>rows ||head.y<0 || head.y>cols ){
         alert("GAME OVER!")
         clearInterval(intervalID) //clear board
     }
     
-//show snake
+
     snake.forEach(segment =>{
         blocks[`${segment.x}-${segment.y}`].classList.remove("fill");
     })
     snake.unshift(head)
     snake.pop()
 
+//show snake
     snake.forEach(segment =>{
         blocks[`${segment.x}-${segment.y}`].classList.add("fill");
     })
