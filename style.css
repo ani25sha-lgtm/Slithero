@@ -68,3 +68,17 @@ section .infos{
 .fill{
     background-color: var(--bg-fill-color);
 }
+.modal{
+    height: 100vh;
+    width: 100vh;
+    position: fixed;
+    top: 0;
+    background-color: rgba(44, 37, 59, 0.514);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.modal.startgame{
+    
+}
